@@ -143,3 +143,11 @@ Cloudflare Pages はHTMLページへの `/guide.html` などのアクセスを�
 - 例文本文の後に「この例文をコピー」ボタンを追加。クリップボードに許可がない場合は例文を選択して手動コピーを案内する。日付や料金を変更する注意書きを表示。
 - 4つの例文記事に対象読者が具体的に確認できる追加説明を実装。大量の類似記事追加はしない。
 - Cloudflare Web Analyticsの直近7日間9アクセスという少ない母数だけでは施策効果は未確定。Google Search Consoleの検索表示・検索クエリの確認が次の計測課題。
+
+## 例文検索型へのリニューアル（2026年12月）
+- 既存AI生成・履歴・設定・Turnstile・D1 Functionsはそのまま。トップに11テーマの検索・カテゴリ絞り込みを追加。
+- 既存のピアノ発表会、休講、月のおたより、英会話体験を維持し、7ページを新規追加。
+- 新規：`lesson-reschedule.html`, `tuition-increase.html`, `trial-reply.html`, `parent-request.html`, `year-end-closure.html`, `absence-reply.html`, `apology-notice.html`。
+- 共通`topic-maker.js`, `topic-maker.css`。11テーマすべての詳細ページでブラウザだけで文章作成・編集・コピー・共有。入力データは送信・保存せず、AI回数も使わない。
+- クリーンURLで既存のcanonicalとリンクを維持。site mapに新たに7件追加、noindexのshare/plansは含めない。
+- Search Consoleの実データでページごとの表示・検索クエリを確認。順位・クリック増加は保証されない。

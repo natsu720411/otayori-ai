@@ -3,19 +3,19 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
 <meta name="google-site-verification" content="Rtx5zqy2ugxQCGUmcBReoORLlutUyfLc1cbtsG56Gn4" />
-<meta name="description" content="ピアノ・英会話・スポーツ教室の発表会案内、休講連絡、月のおたよりを無料で作成。LINE・Instagram向けにも調整できる文章作成ツール。"/>
+<meta name="description" content="休講・振替・月謝改定・発表会・欠席返信などのお知らせ文を無料で検索。保護者向け・LINE用の例文をその場で編集・コピーできる教室向け文章メーカー。"/>
 <link rel="canonical" href="https://otayori-ai.pages.dev/"/>
 <meta property="og:type" content="website"/>
 <meta property="og:locale" content="ja_JP"/>
 <meta name="twitter:card" content="summary"/>
 <meta property="og:site_name" content="おたよりAI"/>
-<meta property="og:title" content="おたよりAI | 教室のお知らせ・連絡文をかんたん作成"/>
-<meta property="og:description" content="習い事教室の発表会・休講連絡・月のおたよりを無料で下書き。"/>
+<meta property="og:title" content="おたよりAI｜お知らせ文・連絡文の無料例文メーカー"/>
+<meta property="og:description" content="休講・振替・月謝・発表会などの例文を探して、そのまま編集・コピー。登録不要の無料ツール。"/>
 <meta property="og:url" content="https://otayori-ai.pages.dev/"/>
 <meta name="robots" content="index,follow"/>
 <meta name="theme-color" content="#227c57"/>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml"/>
-<title>教室のおたより・休講連絡を無料作成 | おたよりAI</title>
+<title>お知らせ文・連絡文の無料例文メーカー｜おたよりAI</title>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"おたよりAI","url":"https://otayori-ai.pages.dev/","applicationCategory":"BusinessApplication","operatingSystem":"Web","inLanguage":"ja","isAccessibleForFree":true,"description":"ピアノ教室・英会話教室・スポーツ教室向けに、お知らせ、休講、月のおたよりを作成する無料の文章作成ツール。AIでの文章生成は回数制限あり。"}</script>
 <style>
 :root{font-family:system-ui,-apple-system,"Noto Sans JP",sans-serif;color:#20332d;background:#f5f9f5}*{box-sizing:border-box}body{margin:0}header{background:#fff;border-bottom:1px solid #dae8de;padding:17px max(20px,calc((100vw - 1080px)/2));display:flex;justify-content:space-between;align-items:center}.logo{font-size:22px;font-weight:800;color:#207756}.pill{background:#e7f5ea;border-radius:50px;padding:6px 12px;color:#207756;font-size:12px}main{max-width:1080px;margin:auto;padding:30px 18px 65px}.hero{text-align:center;margin:12px auto 28px}.hero h1{font-size:clamp(26px,4vw,42px);margin:8px}.hero p{color:#64756c;line-height:1.7}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:white;padding:25px;border-radius:18px;box-shadow:0 5px 22px #1635270b;border:1px solid #e1ebe4}h2{font-size:20px;margin:0 0 20px}label{display:block;font-weight:650;font-size:14px;margin:13px 0 6px}input,select,textarea{display:block;width:100%;font:inherit;border:1px solid #cadbd0;border-radius:9px;padding:11px;background:white;color:#20332d}textarea{resize:vertical;min-height:118px}button{font:inherit;cursor:pointer;border:0;border-radius:9px;padding:11px 15px;font-weight:700}.primary{background:#227c57;color:white}.secondary{background:#e8f5ec;color:#176b49}.btns{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}.output{white-space:pre-wrap;line-height:1.9;min-height:285px;background:#f8fbf8;border:1px solid #e0ece3;padding:16px;border-radius:12px}.muted{color:#73887c}.history{margin-top:20px}.history-item{display:flex;justify-content:space-between;gap:8px;border-top:1px solid #e4eee7;padding:12px 0}.history-item button{padding:5px 10px}.notice{font-size:13px;color:#62796b;line-height:1.7;margin-top:12px}footer{text-align:center;color:#789087;font-size:12px;padding:12px}@media(max-width:720px){.layout{grid-template-columns:1fr}main{padding-top:18px}.panel{padding:18px}header{padding:15px 18px}}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #81cfa4}
@@ -91,29 +91,113 @@ a{color:#176b49}a:hover{text-decoration:none}
 .compare-panel{border:1px solid #dce9de;border-radius:12px;padding:14px;margin:12px 0;background:#f8fbf9}.compare-panel h3{margin:0 0 8px}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.compare-grid h4{margin:0 0 7px}.compare-grid textarea{font-size:13px;min-height:170px;line-height:1.7}.comparison-toggle{margin-top:14px}.history-tools select{max-width:210px}
 @media(max-width:720px){.compare-grid{grid-template-columns:1fr}.history-tools select{max-width:100%}.btns button{min-height:44px}}@media(max-width:480px){#copy,#generate{width:100%}}
 </style>
-</head>
+<style>
+:root{color:#19392e;background:#f4f7f3}
+body{background:#f4f7f3}
+header{position:relative;z-index:1;border-bottom:1px solid #dbe8df;padding-top:15px;padding-bottom:15px}
+header .logo{text-decoration:none;color:#12694b}
+header .toplinks a{text-decoration:none;font-weight:650}
+main{max-width:1160px;padding:24px 18px 70px}
+.hero-rebuild{text-align:center;color:#fff;border-radius:28px;padding:clamp(30px,6vw,74px) clamp(18px,5vw,60px);background:linear-gradient(125deg,#0e3f36 0%,#166c4c 75%,#279269 100%);box-shadow:0 15px 35px #104b3520;margin:0 auto 25px}
+.hero-rebuild h1{color:#fff;font-size:clamp(32px,5.8vw,60px);letter-spacing:-.025em;line-height:1.36;margin:11px 0}
+.hero-rebuild .hero-lead,.hero-rebuild .hero-status{color:#e2f1e7}
+.hero-rebuild .hero-kicker{font-size:13px;letter-spacing:.09em;color:#d3f5df;font-weight:750}
+.search-wrap{max-width:710px;margin:24px auto 16px;text-align:left}
+.search-wrap label{color:#fff;font-weight:750;font-size:14px;margin-bottom:9px}
+.search-input{display:flex;align-items:center;gap:10px;border:2px solid #dceee2;border-radius:14px;background:#fff;padding:7px 10px;color:#164632}
+.search-input span{font-size:27px;padding:0 5px}
+.search-input input{flex:1;border:0;outline:0;min-width:0;font-size:16px;background:transparent;box-shadow:none;padding:10px 0}
+.search-input input:focus-visible{outline:none}
+.search-input:focus-within{outline:3px solid #99d6ae;outline-offset:2px}
+.search-input button{background:#eaf5ed;color:#145a40;padding:11px;border-radius:9px}
+.hero-rebuild .search-note{color:#e0f0e7;font-size:12px;margin:7px 0}
+.hero-rebuild .hero-actions{margin-top:20px}
+.hero-rebuild .hero-cta{background:#f2d27f;color:#253e2b}
+.hero-secondary-cta{background:transparent;color:#fff;border:1px solid #abd9bf;border-radius:10px;text-decoration:none;font-size:14px;padding:12px 18px;font-weight:750}
+.hero-secondary-cta:hover{color:#fff;background:#ffffff1b}
+.directory-section{background:#fff;border:1px solid #dfebe2;border-radius:22px;padding:clamp(20px,3vw,35px);margin:25px auto}
+.directory-section h2{margin:5px 0 10px;font-size:clamp(22px,3vw,30px)}
+.directory-heading{display:flex;justify-content:space-between;align-items:end;gap:15px}
+.directory-heading p{color:#617568;line-height:1.65;font-size:14px;margin:0}
+.directory-heading .directory-eyebrow{font-size:11px;color:#247454;letter-spacing:.12em;font-weight:800}
+.directory-heading>a{font-size:13px;white-space:nowrap}
+.filter-chips{display:flex;gap:8px;overflow-x:auto;padding:20px 0 5px;scrollbar-width:thin}
+.filter-chip{white-space:nowrap;padding:10px 14px;background:#f0f7f1;color:#25664c;border:1px solid #d7e7da;border-radius:999px;font-size:13px}
+.filter-chip.active{background:#176d4d;color:white;border-color:#176d4d}
+.search-result-status{font-size:12px;color:#58735f;margin:12px 0}
+.directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.directory-card{display:flex;align-items:center;gap:12px;border:1px solid #dceade;border-radius:13px;padding:16px;text-decoration:none;background:#fbfdfb;color:#1b442e;min-height:108px}
+.directory-card:hover{border-color:#96c5a6;background:#f0faf3}
+.directory-card:focus-visible{outline:3px solid #83c99b}
+.tile-symbol{flex:none;display:grid;place-items:center;border-radius:12px;background:#e5f2e9;width:43px;height:43px;font-size:22px}
+.tile-copy{display:flex;flex-direction:column;gap:4px;min-width:0}
+.tile-copy strong{font-size:15px}.tile-copy small{color:#658073;font-size:12px;line-height:1.5}
+.tile-arrow{margin-left:auto;color:#368261}
+.not-found{padding:18px;background:#fff5e5;border-radius:12px;color:#6a522c}
+.start-section{margin-top:25px}
+.start-section .quick-start{max-width:100%;background:#fff}
+.layout{margin-top:25px}
+@media(max-width:900px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.directory-grid{grid-template-columns:1fr}.directory-heading{display:block}.hero-rebuild{border-radius:20px}.hero-rebuild .hero-actions{flex-direction:column}.hero-rebuild .hero-cta,.hero-secondary-cta{width:100%;box-sizing:border-box}.directory-card{min-height:88px}header .toplinks{gap:13px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
 <body>
-<header><div class="logo">✉ おたよりAI</div><nav class="toplinks" aria-label="サイトメニュー"><a href="./guide">例文・使い方</a><a href="./plans">利用料金・今後の予定</a><a href="./privacy">プライバシー</a><span class="pill">無料お試し版</span></nav></header>
+<header><a class="logo" href="./" aria-label="おたよりAI ホーム">✉ おたよりAI</a><nav class="toplinks" aria-label="サイトメニュー"><a href="#topics">例文を探す</a><a href="#create">文章を作る</a><a href="./guide">例文・使い方</a><a href="./plans">料金について</a><span class="pill">無料お試し版</span></nav></header>
 <main>
-<div class="hero"><h1>教室のお知らせを、もっとかんたんに。</h1><p>ピアノ・英会話・スポーツ教室などの連絡文をすばやく下書き。<br>文章を確認・編集して、そのままコピーできます。</p>
-<div class="hero-actions">
-<a class="hero-cta" href="#create">無料で文章を作成する ↓</a>
-<button type="button" class="secondary" id="shareSite">教室の先生に紹介文を送る</button>
-</div>
-<p class="hero-status" id="shareStatus" aria-live="polite">登録不要。テンプレートモードならAIの利用回数を消費しません。</p>
-<div class="quick-start" aria-labelledby="quickTitle">
-  <h2 id="quickTitle">何のお知らせを作りますか？</h2>
-  <div class="quick-buttons">
-    <button type="button" class="quick-link" data-quick="recital">🎹 発表会の案内</button>
-    <button type="button" class="quick-link" data-quick="closed">📅 休講・振替</button>
-    <button type="button" class="quick-link" data-quick="monthly">✉️ 月のおたより</button>
-    <button type="button" class="quick-link" data-quick="trial">🔤 体験レッスン募集</button>
-  </div>
-  <p class="help" id="quickStatus" aria-live="polite">用途を選ぶと入力フォームに移動します。架空の日時や料金は入力しません。</p>
-</div>
-<div class="steps" aria-label="文章作成の手順">
-<span><b>1</b> お知らせの種類を選ぶ</span><span><b>2</b> 内容を入力して作成</span><span><b>3</b> 確認してコピー</span>
-</div></div>
+<section class="hero hero-rebuild" aria-labelledby="homeTitle">
+ <p class="hero-kicker">無料・登録不要｜習い事教室のお知らせ文</p>
+ <h1 id="homeTitle">伝えたい文章が、<br>すぐ見つかる。</h1>
+ <p class="hero-lead">休講・振替・月謝・発表会などの例文を探して、<br>必要なところだけ入力して、そのままコピーできます。</p>
+ <div class="search-wrap"><label for="topicSearch">どんなお知らせを作りますか？</label>
+ <div class="search-input"><span aria-hidden="true">⌕</span><input id="topicSearch" type="search" placeholder="例：休講、月謝、欠席の返信" autocomplete="off" maxlength="100"><button type="button" id="clearTopicSearch">クリア</button></div>
+ <p class="search-note">ページ内の例文テーマを検索します。入力内容は送信されません。</p></div>
+ <div class="hero-actions"><a class="hero-cta" href="#topics">例文から探す ↓</a><a class="hero-secondary-cta" href="#create">文章作成ツールへ</a><button type="button" class="hero-secondary-cta" id="shareSite">サイトを共有する</button></div>
+ <p class="hero-status" id="shareStatus" aria-live="polite">AIを使わないテンプレートなら、利用回数制限なしで作成できます。</p>
+ </section>
+ <section id="topics" class="directory-section" aria-labelledby="topicsTitle">
+ <div class="directory-heading"><div><p class="directory-eyebrow">EXAMPLE LIBRARY</p><h2 id="topicsTitle">目的から例文を探す</h2><p>「何を伝えたいか」を選ぶだけ。例文を確認して、そのまま自分用に編集できます。</p></div><a href="./guide">すべての使い方 →</a></div>
+ <div class="filter-chips" role="group" aria-label="例文カテゴリの絞り込み">
+ <button type="button" class="filter-chip active" data-topic-filter="all" aria-pressed="true">すべて</button>
+ <button type="button" class="filter-chip" data-topic-filter="change" aria-pressed="false">休講・変更</button>
+ <button type="button" class="filter-chip" data-topic-filter="money" aria-pressed="false">料金</button>
+ <button type="button" class="filter-chip" data-topic-filter="message" aria-pressed="false">返信・お願い</button>
+ <button type="button" class="filter-chip" data-topic-filter="event" aria-pressed="false">行事・募集</button>
+ <button type="button" class="filter-chip" data-topic-filter="monthly" aria-pressed="false">月のおたより</button>
+ <button type="button" class="filter-chip" data-topic-filter="season" aria-pressed="false">季節の案内</button>
+ </div>
+ <p id="topicSearchStatus" class="search-result-status" role="status" aria-live="polite">11テーマを表示しています。</p>
+ <div class="directory-grid" id="topicGrid"><a class="directory-card" href="./lesson-cancellation" data-topic-card data-group="change" data-keywords="休講のお知らせ 連絡・変更 急な休講・予定休講・振替未定の文面 休講 欠講 当日 突然 保護者 LINE">
+  <span class="tile-symbol" aria-hidden="true">📅</span><span class="tile-copy"><strong>休講のお知らせ</strong><small>急な休講・予定休講・振替未定の文面</small></span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="directory-card" href="./lesson-reschedule" data-topic-card data-group="change" data-keywords="振替・日程変更 連絡・変更 変更前後の日程を分かりやすく伝える レッスン 日程変更 振替 変更前 変更後 連絡">
+  <span class="tile-symbol" aria-hidden="true">🔁</span><span class="tile-copy"><strong>振替・日程変更</strong><small>変更前後の日程を分かりやすく伝える</small></span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="directory-card" href="./tuition-increase" data-topic-card data-group="money" data-keywords="月謝・料金の改定 料金 適用日と新料金を誤解なく案内 月謝 値上げ 料金 改定 お知らせ">
+  <span class="tile-symbol" aria-hidden="true">💴</span><span class="tile-copy"><strong>月謝・料金の改定</strong><small>適用日と新料金を誤解なく案内</small></span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="directory-card" href="./trial-reply" data-topic-card data-group="message" data-keywords="体験レッスンへの返信 募集・連絡 申込受付・日程調整の返信例 体験 レッスン 申し込み 返信 受付 日程">
+  <span class="tile-symbol" aria-hidden="true">✉️</span><span class="tile-copy"><strong>体験レッスンへの返信</strong><small>申込受付・日程調整の返信例</small></span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="directory-card" href="./piano-recital" data-topic-card data-group="event" data-keywords="ピアノ発表会の案内 行事・募集 保護者向け配布文と短いLINE文 発表会 ピアノ 案内文 お知らせ 保護者 LINE">
+  <span class="tile-symbol" aria-hidden="true">🎹</span><span class="tile-copy"><strong>ピアノ発表会の案内</strong><small>保護者向け配布文と短いLINE文</small></span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="directory-card" href="./parent-request" data-topic-card data-group="message" data-keywords="保護者へのお願い 連絡・変更 持ち物・送迎・提出物を丁寧に依頼 保護者 お願い 持ち物 送迎 提出 連絡">
+  <span class="tile-symbol" aria-hidden="true">🤝</span><span class="tile-copy"><strong>保護者へのお願い</strong><small>持ち物・送迎・提出物を丁寧に依頼</small></span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="directory-card" href="./year-end-closure" data-topic-card data-group="season" data-keywords="年末年始のお休み 季節のお知らせ 休みの期間と再開日をまとめる 年末年始 冬休み 休業 教室 年始 再開">
+  <span class="tile-symbol" aria-hidden="true">🎍</span><span class="tile-copy"><strong>年末年始のお休み</strong><small>休みの期間と再開日をまとめる</small></span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="directory-card" href="./absence-reply" data-topic-card data-group="message" data-keywords="欠席連絡への返信 募集・連絡 欠席の受け取りを短く丁寧に返す 欠席 休み 返信 LINE 保護者">
+  <span class="tile-symbol" aria-hidden="true">💬</span><span class="tile-copy"><strong>欠席連絡への返信</strong><small>欠席の受け取りを短く丁寧に返す</small></span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="directory-card" href="./monthly-newsletter" data-topic-card data-group="monthly" data-keywords="月のおたより 毎月のお知らせ 毎月の活動・お願い・予定を整理 月のおたより 教室 月初 活動 お願い">
+  <span class="tile-symbol" aria-hidden="true">🗓️</span><span class="tile-copy"><strong>月のおたより</strong><small>毎月の活動・お願い・予定を整理</small></span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="directory-card" href="./apology-notice" data-topic-card data-group="change" data-keywords="お詫び・訂正のお知らせ 連絡・変更 誤案内を訂正し事実だけ伝える お詫び 訂正 間違い 連絡 訂正案内">
+  <span class="tile-symbol" aria-hidden="true">🙇</span><span class="tile-copy"><strong>お詫び・訂正のお知らせ</strong><small>誤案内を訂正し事実だけ伝える</small></span><span class="tile-arrow" aria-hidden="true">→</span></a>
+<a class="directory-card" href="./english-trial" data-topic-card data-group="event" data-keywords="英会話の体験レッスン案内 行事・募集 対象・日時・申込方法を分かりやすく 英会話 無料 体験 参加 募集 案内">
+  <span class="tile-symbol" aria-hidden="true">🔤</span><span class="tile-copy"><strong>英会話の体験レッスン案内</strong><small>対象・日時・申込方法を分かりやすく</small></span><span class="tile-arrow" aria-hidden="true">→</span></a></div>
+ <p id="topicNotFound" class="not-found" hidden>該当する例文がありません。キーワードを短くして検索するか、下の文章作成ツールをお試しください。</p>
+ </section>
+ <section class="start-section" aria-label="文章作成の開始">
+ <div class="quick-start" aria-labelledby="quickTitle">
+ <h2 id="quickTitle">例文を探さず、すぐ文章を作りたい方へ</h2>
+ <div class="quick-buttons"><button type="button" class="quick-link" data-quick="recital">🎹 発表会の案内</button><button type="button" class="quick-link" data-quick="closed">📅 休講・振替</button><button type="button" class="quick-link" data-quick="monthly">✉️ 月のおたより</button><button type="button" class="quick-link" data-quick="trial">🔤 体験レッスン募集</button></div>
+ <p class="help" id="quickStatus" aria-live="polite">用途を選ぶと入力フォームに移動します。日時・料金は勝手に入力しません。</p>
+ </div>
+ <div class="steps" aria-label="文章作成の手順"><span><b>1</b> お知らせの種類を選ぶ</span><span><b>2</b> 内容を入力して作成</span><span><b>3</b> 確認してコピー</span></div>
+ </section>
 <div class="layout">
 <section class="panel" id="create"><h2>✍ お知らせの内容を入力</h2>
 <p class="help">①種類を選ぶ → ②内容を書く → ③作成。必要なときだけ詳細設定を開いてください。</p>
@@ -701,4 +785,31 @@ async function initializeVerification(){
 initializeVerification();
 
 </script>
+<script>(function(){
+ const input=document.getElementById("topicSearch"),clear=document.getElementById("clearTopicSearch");
+ const cards=Array.from(document.querySelectorAll("[data-topic-card]"));
+ const chips=Array.from(document.querySelectorAll("[data-topic-filter]"));
+ const status=document.getElementById("topicSearchStatus"),notFound=document.getElementById("topicNotFound");
+ let current="all";
+ function normalize(v){return v.normalize("NFKC").toLocaleLowerCase("ja-JP").replace(/\s+/g," ").trim()}
+ function filter(){
+  const term=normalize(input.value);let visible=0;
+  cards.forEach(card=>{
+   const matchingGroup=current==="all"||card.dataset.group===current;
+   const matchingText=!term||normalize(card.dataset.keywords||"").includes(term);
+   card.hidden=!(matchingGroup&&matchingText);
+   if(!card.hidden)visible++;
+  });
+  status.textContent=visible+"件の例文を表示しています。";
+  notFound.hidden=visible!==0;
+ }
+ input.addEventListener("input",filter);
+ clear.addEventListener("click",()=>{input.value="";filter();input.focus()});
+ chips.forEach(chip=>chip.addEventListener("click",()=>{
+  current=chip.dataset.topicFilter||"all";
+  chips.forEach(x=>{let active=x===chip;x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});
+  filter();
+ }));
+ filter();
+})();</script>
 </body></html>

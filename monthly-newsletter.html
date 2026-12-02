@@ -34,7 +34,7 @@ footer{text-align:center;color:#627669;font-size:13px;padding:0 16px 26px}
 .example-copy-tools span{font-size:12px;color:#476858}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"習い事教室の月のおたより例文【保護者向け・LINE用】","description":"ピアノ・英会話・スポーツ教室の月のおたよりの例文を紹介。今月の目標・家庭へのお願い・予定連絡を無理なく組み立てるコツと、LINEの短い文例も掲載。","inLanguage":"ja","mainEntityOfPage":"https://otayori-ai.pages.dev/monthly-newsletter","publisher":{"@type":"Organization","name":"おたよりAI","url":"https://otayori-ai.pages.dev/"}}</script>
-</head><body>
+<link rel="stylesheet" href="./topic-maker.css"></head><body>
 <header><a href="./">✉ おたよりAI</a>　›　<a href="./guide">例文・使い方</a></header>
 <main><article>
 <p class="eyebrow">小規模教室向け｜毎月の連絡文</p><h1>習い事教室の「月のおたより」の書き方と例文</h1>
@@ -86,6 +86,22 @@ footer{text-align:center;color:#627669;font-size:13px;padding:0 16px 26px}
 <h2>毎月のおたよりを作り直すときの確認方法</h2>
 <p>あいさつは同じ形式でも構いませんが、「今月の活動」「ご家庭へのお願い」「確定した予定」はその月の内容に更新します。前月のお知らせが残っていないか、曜日と日付も確認しましょう。</p>
 <p>保護者向けの配布文には少し詳しい活動の説明を、LINE用には変更点と必要な対応を優先すると、それぞれの読み方に合ったお知らせを作れます。</p>
+<section class="topic-editor" id="topic-editor" data-topic="monthly-newsletter" aria-labelledby="editorHeading">
+ <h2 id="editorHeading">この例文を自分用に編集する</h2>
+ <p class="topic-note">教室名・日時などを入力して、保護者向け／LINE向けの文面を作れます。<strong>AIの利用回数は消費しません。</strong> 入力情報はサーバーに送信されず、保存もされません。</p>
+ <div class="topic-form-grid">
+ <label for="topic-school">教室名（任意）</label><input id="topic-school" maxlength="80" placeholder="例：みどり音楽教室" autocomplete="off">
+ <label for="topic-f1">対象の月 <span class="required">必須</span></label><input id="topic-f1" maxlength="300" placeholder="例：12月" autocomplete="off">
+<label for="topic-f2">今月の活動・テーマ <span class="required">必須</span></label><input id="topic-f2" maxlength="300" placeholder="例：基礎練習を中心に進めます" autocomplete="off">
+<label for="topic-f3">ご家庭へのお願い・予定（任意）</label><input id="topic-f3" maxlength="300" placeholder="例：楽譜を忘れずご持参ください" autocomplete="off">
+ <label for="topic-tone">文章の形式</label><select id="topic-tone"><option value="polite">保護者向け・丁寧</option><option value="line">LINE向け・短め</option></select>
+ </div>
+ <button type="button" class="topic-primary" id="topic-make">例文を作成</button>
+ <label class="topic-output-label" for="topic-output">作成結果（この欄で直接編集できます）</label><textarea id="topic-output" rows="10" maxlength="4000" placeholder="必要な情報を入力し「例文を作成」を押してください。"></textarea>
+ <div class="topic-actions"><button type="button" id="topic-copy">文章をコピー</button><button type="button" id="topic-share">文章を共有</button><button type="button" id="topic-clear">入力をクリア</button></div>
+ <p id="topic-status" class="topic-status" role="status" aria-live="polite">例文は下書きです。日付・料金・振替条件などを確認してからお使いください。</p>
+ <a class="topic-link" href="./#create">AIで文章を整えたい方はこちら（回数制限あり） →</a>
+ </section>
 <h2>よくある質問</h2>
 <h3>月のおたよりは何文字くらいがいい？</h3>
 <p>文字数の正解はありません。保護者が知りたい「今月の内容」「必要な対応」を読み取りやすい長さにします。LINEでは箇条書きや改行も活用しましょう。</p>
@@ -121,4 +137,4 @@ document.querySelectorAll('.example').forEach((example,index)=>{
  tools.append(button,msg);
  example.insertAdjacentElement('afterend',tools);
 });
-</script></body></html>
+</script><script src="./topic-maker.js" defer></script></body></html>

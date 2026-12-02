@@ -40,7 +40,7 @@ footer{text-align:center;color:#627669;font-size:13px;padding:0 16px 26px}
 .example-copy-tools span{font-size:12px;color:#476858}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ピアノ発表会の案内文の書き方・例文【保護者向け／LINE用】","description":"ピアノ教室の発表会案内文の例文を紹介。日時・会場・参加費・申込期限・持ち物の伝え方、LINE用の短い例文、送信前の確認項目を掲載。文章作成ツールにも直接進めます。","inLanguage":"ja","mainEntityOfPage":"https://otayori-ai.pages.dev/piano-recital","publisher":{"@type":"Organization","name":"おたよりAI","url":"https://otayori-ai.pages.dev/"}}</script>
-</head><body><header><a href="./">✉ おたよりAI</a>　›　<a href="./guide">例文・使い方</a></header>
+<link rel="stylesheet" href="./topic-maker.css"></head><body><header><a href="./">✉ おたよりAI</a>　›　<a href="./guide">例文・使い方</a></header>
 <main><article>
 <p class="eyebrow">ピアノ教室の先生向け｜案内文を作る</p>
 <h1>ピアノ発表会の案内文：保護者向け・LINE用の例文</h1>
@@ -94,6 +94,22 @@ footer{text-align:center;color:#627669;font-size:13px;padding:0 16px 26px}
 <h2>保護者への配布文とLINE連絡の使い分け</h2>
 <p>配布プリントでは、会場の正式名称、開場・開演・出演者の集合時間、参加費や申し込み方法を整理して、当日まで見返せるようにします。持ち物や写真撮影に関するお願いは、実際に必要なものだけを加えてください。</p>
 <p>LINEでは、冒頭に「ピアノ発表会のお知らせ」と書き、日付と回答期限を先に示すと要点を確認しやすくなります。詳しい案内が別にある場合は、その配布方法も添えましょう。</p>
+<section class="topic-editor" id="topic-editor" data-topic="piano-recital" aria-labelledby="editorHeading">
+ <h2 id="editorHeading">この例文を自分用に編集する</h2>
+ <p class="topic-note">教室名・日時などを入力して、保護者向け／LINE向けの文面を作れます。<strong>AIの利用回数は消費しません。</strong> 入力情報はサーバーに送信されず、保存もされません。</p>
+ <div class="topic-form-grid">
+ <label for="topic-school">教室名（任意）</label><input id="topic-school" maxlength="80" placeholder="例：みどり音楽教室" autocomplete="off">
+ <label for="topic-f1">発表会の日時 <span class="required">必須</span></label><input id="topic-f1" maxlength="300" placeholder="例：12月20日（日）13:00開演" autocomplete="off">
+<label for="topic-f2">会場・集合時刻（任意）</label><input id="topic-f2" maxlength="300" placeholder="例：市民ホール 12:30集合" autocomplete="off">
+<label for="topic-f3">参加費・申込期限・持ち物（任意）</label><input id="topic-f3" maxlength="300" placeholder="例：参加費2,000円。申込は12月5日まで" autocomplete="off">
+ <label for="topic-tone">文章の形式</label><select id="topic-tone"><option value="polite">保護者向け・丁寧</option><option value="line">LINE向け・短め</option></select>
+ </div>
+ <button type="button" class="topic-primary" id="topic-make">例文を作成</button>
+ <label class="topic-output-label" for="topic-output">作成結果（この欄で直接編集できます）</label><textarea id="topic-output" rows="10" maxlength="4000" placeholder="必要な情報を入力し「例文を作成」を押してください。"></textarea>
+ <div class="topic-actions"><button type="button" id="topic-copy">文章をコピー</button><button type="button" id="topic-share">文章を共有</button><button type="button" id="topic-clear">入力をクリア</button></div>
+ <p id="topic-status" class="topic-status" role="status" aria-live="polite">例文は下書きです。日付・料金・振替条件などを確認してからお使いください。</p>
+ <a class="topic-link" href="./#create">AIで文章を整えたい方はこちら（回数制限あり） →</a>
+ </section>
 <h2>よくある質問</h2>
 <h3>参加費がまだ決まっていない場合は？</h3>
 <p>金額を推測せず「参加費は決まり次第お知らせします」と伝えるか、案内から一度省きます。実際に未定であることが確認できている場合だけ記載してください。</p>
@@ -129,4 +145,4 @@ document.querySelectorAll('.example').forEach((example,index)=>{
  tools.append(button,msg);
  example.insertAdjacentElement('afterend',tools);
 });
-</script></body></html>
+</script><script src="./topic-maker.js" defer></script></body></html>

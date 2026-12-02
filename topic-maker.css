@@ -1,0 +1,18 @@
+:root{--tm:#17674d;--tmb:#e8f4ed;--tmline:#d5e5da}
+.topic-editor{margin:28px 0;padding:clamp(17px,3.5vw,28px);border:1px solid var(--tmline);border-radius:18px;background:#f6fbf7;scroll-margin-top:18px}
+.topic-editor h2{font-size:clamp(19px,3vw,23px);margin:0 0 8px;border:0;padding:0}
+.topic-note{font-size:13px;line-height:1.8;color:#4c6758}
+.topic-form-grid{display:grid;grid-template-columns:1fr;gap:5px;margin:16px 0 12px}
+.topic-form-grid label{font-size:14px;font-weight:700;margin-top:10px}
+.topic-form-grid input,.topic-form-grid select,.topic-editor textarea{font:inherit;display:block;width:100%;padding:12px;border:1px solid #bed8c7;border-radius:10px;background:#fff;color:#21372c;box-sizing:border-box}
+.topic-form-grid input:focus,.topic-form-grid select:focus,.topic-editor textarea:focus{outline:3px solid #a1d8b7}
+.topic-editor textarea{resize:vertical;min-height:175px;white-space:pre-wrap;line-height:1.8}
+.topic-editor button{font:inherit;min-height:42px;border-radius:9px;padding:10px 16px;border:1px solid #b9d5c4;background:#e6f2e9;color:#135c40;font-weight:700;cursor:pointer}
+.topic-editor .topic-primary{background:#166d4c;color:white;border-color:#166d4c;padding:13px 19px}
+.topic-editor button:focus-visible,.topic-editor .topic-link:focus-visible{outline:3px solid #8fcca8}
+.topic-output-label{display:block;margin:18px 0 7px;font-weight:700;font-size:14px}
+.topic-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:10px}
+.topic-status{min-height:1.5em;font-size:13px;color:#276147;margin:10px 0}
+.topic-link{color:#17674d;font-weight:650;font-size:13px}
+.required{font-size:11px;color:#a63a3a}
+@media(max-width:480px){.topic-editor .topic-primary{width:100%}.topic-actions button{flex:1 1 120px}}
