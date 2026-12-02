@@ -151,3 +151,11 @@ Cloudflare Pages はHTMLページへの `/guide.html` などのアクセスを�
 - 共通`topic-maker.js`, `topic-maker.css`。11テーマすべての詳細ページでブラウザだけで文章作成・編集・コピー・共有。入力データは送信・保存せず、AI回数も使わない。
 - クリーンURLで既存のcanonicalとリンクを維持。site mapに新たに7件追加、noindexのshare/plansは含めない。
 - Search Consoleの実データでページごとの表示・検索クエリを確認。順位・クリック増加は保証されない。
+
+## 2026-12-02: 検索流入の改善
+- 404.htmlを作り、Cloudflare Pagesの存在しないパスに対するSPAトップページ応答を抑止。
+- ホームのWebSite構造化データを追加、従来のWebApplication構造化データを維持。
+- 例文一覧を用途別の11テーマに整理し、旧4記事から新しい専門記事への関連リンクを追加。
+- ホームには3つの用途別の説明文と内部リンクを追加。既存AI/Turnstile/D1 APIは変更なし。
+- レッスン日程変更ページのタイトルを校正。sitemap.xmlには実際に更新した13 URLの最終更新日だけを記載し、privacyは更新なし。
+- インデックス保証や順位アップ保証はない。Search Consoleで実データを確認する。
