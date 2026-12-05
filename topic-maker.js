@@ -17,6 +17,10 @@ const fields={
 "english-trial":{required:[1,2],title:"英会話体験レッスンのご案内"}
 }[kind];
 if(!fields)return;
+if(kind==="monthly-newsletter"){
+ const month=new URLSearchParams(location.search).get("month");
+ if(/^(?:[1-9]|1[0-2])$/.test(month)&&!$("topic-f1").value)$("topic-f1").value=month+"月";
+}
 const value=n=>$("topic-f"+n).value.trim();
 const message=t=>$("topic-status").textContent=t;
 const optional=(label,text)=>text?label+text:"";
@@ -76,9 +80,56 @@ function compose(){
  return "【"+fields.title+"】\n"+greeting+"\n\n"+lines.join("\n")+
    "\n\n"+end+(sign?"\n"+sign:"");
 }
+const SAVE_PREFIX="otayori-topic-draft-v2:";
+const SAVE_TTL=30*86400000;
+const live=document.getElementById("topic-live");
+let edited=false;
+function ready(){return fields.required.every(n=>value(n))}
+function preview(){
+ if(!live?.checked||edited)return;
+ if(!ready()){$("topic-output").value="";message("必須項目が揃うと文章をプレビューします。");return}
+ $("topic-output").value=compose();
+ message("入力内容からプレビューを更新しました。文章は直接編集できます。");
+}
+["topic-school","topic-f1","topic-f2","topic-f3","topic-tone"].forEach(id=>{
+ $(id).addEventListener("input",preview);$(id).addEventListener("change",preview);
+});
+live?.addEventListener("change",()=>{if(live.checked){edited=false;preview()}});
+$("topic-output").addEventListener("input",()=>{edited=true;if(live)live.checked=false;message("直接編集した文章を保持しています。自動プレビューをONにすると更新できます。")});
+function savedData(){
+ try{
+  const v=JSON.parse(localStorage.getItem(SAVE_PREFIX+kind)||"null");
+  if(!v||!Array.isArray(v.values)||v.values.length!==4||v.values.some(x=>typeof x!=="string"||x.length>300)||
+   typeof v.text!=="string"||v.text.length>4000||typeof v.savedAt!=="number"||
+   Date.now()-v.savedAt>SAVE_TTL||v.savedAt>Date.now()+60000)return null;
+  return v;
+ }catch{return null}
+}
+$("topic-save").addEventListener("click",()=>{
+ const content=$("topic-output").value.trim();if(!content){message("保存する文章がありません。");return}
+ try{
+  localStorage.setItem(SAVE_PREFIX+kind,JSON.stringify({
+   savedAt:Date.now(),text:content,tone:$("topic-tone").value,
+   values:["topic-school","topic-f1","topic-f2","topic-f3"].map(id=>$(id).value)
+  }));
+  message("このブラウザ内に保存しました（30日間の復元に対応）。共用端末では保存しないでください。");
+ }catch{message("保存できませんでした。ブラウザの設定をご確認ください。")}
+});
+$("topic-restore").addEventListener("click",()=>{
+ const data=savedData();if(!data){message("復元できる保存文章がありません（30日間で期限切れ）。");return}
+ if($("topic-output").value.trim()&&!confirm("現在の入力内容を保存文で上書きしますか？"))return;
+ ["topic-school","topic-f1","topic-f2","topic-f3"].forEach((id,i)=>$(id).value=data.values[i]);
+ $("topic-tone").value=data.tone==="line"?"line":"polite";
+ $("topic-output").value=data.text;edited=true;if(live)live.checked=false;
+ message("保存文章を復元しました。日時・料金を再確認してください。");
+});
+$("topic-delete-saved").addEventListener("click",()=>{
+ try{localStorage.removeItem(SAVE_PREFIX+kind);message("このページの保存文章を削除しました。")}
+ catch{message("削除に失敗しました。ブラウザの設定をご確認ください。")}
+});
 $("topic-make").addEventListener("click",()=>{
  for(const n of fields.required){if(!value(n)){message("必須項目を入力してください。");$("topic-f"+n).focus();return}}
- $("topic-output").value=compose();
+ $("topic-output").value=compose();edited=false;if(live)live.checked=true;
  window.otayoriTrack?.("create",kind);
  message("文章を作成しました。日時・金額・実施内容などを確認してから利用してください。");
  if(window.matchMedia("(max-width:700px)").matches)$("topic-output").scrollIntoView({behavior:"smooth",block:"center"});
@@ -97,6 +148,6 @@ $("topic-share").addEventListener("click",async()=>{
 $("topic-clear").addEventListener("click",()=>{
  if($("topic-output").value.trim()&&!confirm("入力と作成した文章をクリアしますか？"))return;
  ["topic-school","topic-f1","topic-f2","topic-f3","topic-output"].forEach(id=>$(id).value="");
- $("topic-tone").value="polite";message("入力をクリアしました。");
+ $("topic-tone").value="polite";edited=false;if(live)live.checked=true;message("入力をクリアしました。");
 });
 })();

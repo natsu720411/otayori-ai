@@ -1,7 +1,7 @@
 // Cloudflare Pages: anonymous, aggregate-only usage event collector.
 // No search phrases, form text, names, cookies, user IDs or IP addresses are saved.
-const topics=new Set(["home","lesson-cancellation","lesson-reschedule","tuition-increase","trial-reply","piano-recital","parent-request","year-end-closure","absence-reply","monthly-newsletter","apology-notice","english-trial"]);
-const events=new Set(["create","copy","search","open","share"]);
+const topics=new Set(["home","annual-schedule","lesson-cancellation","lesson-reschedule","tuition-increase","trial-reply","piano-recital","parent-request","year-end-closure","absence-reply","monthly-newsletter","apology-notice","english-trial"]);
+const events=new Set(["create","copy","search","open","share","export_pdf","export_image","feedback_yes","feedback_no"]);
 const reply=(status,body={})=>Response.json(body,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});
 let schemaReady=false;
 async function ensureTable(db){

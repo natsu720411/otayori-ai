@@ -1,0 +1,39 @@
+<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>習い事教室の年間予定表を無料作成・印刷・CSV保存｜おたよりAI</title>
+<meta name="description" content="ピアノ・英会話・スポーツ教室の年間予定表をブラウザだけで作成。1月〜12月の行事・休講・体験レッスンを整理してA4印刷・PDF保存・CSV保存できます。">
+<link rel="canonical" href="https://otayori-ai.pages.dev/annual-schedule"><meta name="robots" content="index,follow">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="教室の年間予定表を無料作成｜おたよりAI"><meta property="og:type" content="article"><meta property="og:url" content="https://otayori-ai.pages.dev/annual-schedule"><meta property="og:image" content="https://otayori-ai.pages.dev/og-card.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"おたよりAI","item":"https://otayori-ai.pages.dev/"},{"@type":"ListItem","position":2,"name":"年間予定表作成","item":"https://otayori-ai.pages.dev/annual-schedule"}]}</script>
+<link rel="stylesheet" href="./annual-schedule.css"><script src="./usage-events.js" defer></script><script src="./annual-schedule.js" defer></script></head>
+<body><header><a href="./">✉ おたよりAI</a>　›　<a href="./guide">例文一覧</a>　›　年間予定表</header><main>
+<article><h1>習い事教室の年間予定表を無料で作成</h1>
+<p class="lead">1月〜12月の教室行事、発表会、休講予定、体験レッスンの予定を一覧にまとめます。CSV保存やA4印刷・PDF保存ができます。入力内容は、保存ボタンを押さない限り端末内に保存しません。</p>
+<p class="disclaimer">例文の日時や行事は自動入力しません。実際に決まった予定のみ入力してください。送信・印刷前には曜日と日付、対象クラスを再確認しましょう。</p>
+<div class="planner-tools">
+<label for="planner-year">対象年</label><input type="number" id="planner-year" min="2020" max="2100" value="2026" inputmode="numeric">
+<label for="planner-school">教室名（任意）</label><input id="planner-school" maxlength="80" placeholder="例：みどり音楽教室">
+</div>
+<div class="planner-sheet"><h2 id="planner-title">年間予定表</h2>
+<table><thead><tr><th>月</th><th>行事・連絡事項・休講予定</th></tr></thead><tbody><tr><th scope="row">1月</th><td><textarea data-month="1" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="1"></div></td></tr>
+<tr><th scope="row">2月</th><td><textarea data-month="2" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="2"></div></td></tr>
+<tr><th scope="row">3月</th><td><textarea data-month="3" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="3"></div></td></tr>
+<tr><th scope="row">4月</th><td><textarea data-month="4" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="4"></div></td></tr>
+<tr><th scope="row">5月</th><td><textarea data-month="5" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="5"></div></td></tr>
+<tr><th scope="row">6月</th><td><textarea data-month="6" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="6"></div></td></tr>
+<tr><th scope="row">7月</th><td><textarea data-month="7" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="7"></div></td></tr>
+<tr><th scope="row">8月</th><td><textarea data-month="8" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="8"></div></td></tr>
+<tr><th scope="row">9月</th><td><textarea data-month="9" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="9"></div></td></tr>
+<tr><th scope="row">10月</th><td><textarea data-month="10" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="10"></div></td></tr>
+<tr><th scope="row">11月</th><td><textarea data-month="11" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="11"></div></td></tr>
+<tr><th scope="row">12月</th><td><textarea data-month="12" maxlength="300" rows="2" placeholder="例：確定した行事・休講日・活動内容"></textarea><div class="print-value" data-print-month="12"></div></td></tr></tbody></table>
+</div>
+<div class="planner-buttons"><button id="planner-csv" type="button">CSVで保存</button><button id="planner-print" type="button">A4印刷・PDF保存</button><button id="planner-save" type="button">この端末に保存</button><button id="planner-restore" type="button">保存内容を復元</button><button id="planner-delete" type="button">保存データを削除</button></div>
+<p id="planner-status" role="status" aria-live="polite">この画面で入力した文章はサーバーへ送信されません。</p>
+<h2>年間予定表に入れると便利な項目</h2>
+<ul><li>発表会・イベントなどの開催日、対象クラスと会場</li><li>レッスン休講日・振替予定日（未定の場合は確定後に追記）</li><li>体験レッスンや募集期間など実施する予定のある行事</li><li>年度の切り替えや長期休暇、保護者へのお知らせ時期</li></ul>
+<h2>教室の年間スケジュールを考えるときの注意点</h2>
+<p>発表会や体験会の日程がまだ確定していない段階では、保護者向けの予定表に確定日として記載しないようにします。予定変更が生じた場合は、変更前と変更後の日付を分けて連絡してください。</p>
+<p>CSVは表計算ソフトでも開けます。PDF形式で配布する場合は、A4印刷を選んでブラウザの印刷画面から「PDFに保存」を指定してください。</p>
+<p><a href="./monthly-examples">月別おたより例文を見る →</a>　<a href="./lesson-reschedule">日程変更の連絡例文 →</a>　<a href="./year-end-closure">年末年始の休講例文 →</a></p>
+</article></main><footer>© おたよりAI　<a href="./privacy">プライバシーのご案内</a></footer></body></html>

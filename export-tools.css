@@ -1,0 +1,10 @@
+.otayori-export-button{font:inherit;min-height:44px;background:#e5f3e9;color:#135c40;border:1px solid #bed9c7;border-radius:9px;padding:10px 14px;cursor:pointer;font-weight:700}.otayori-export-note{font-size:13px;line-height:1.6;min-height:1.4em;color:#3a6b50}.otayori-print-sheet{display:none}
+@page{size:A4;margin:17mm}
+@media print{
+ html,body{background:#fff!important;color:#14251a!important}
+ body>*:not(.otayori-print-sheet){display:none!important}
+ body>.otayori-print-sheet{display:block!important;background:#fff!important;border:0!important;box-shadow:none!important;margin:0!important;padding:0!important;max-width:none!important;width:100%!important}
+ .otayori-print-heading{text-align:center!important;font-size:18pt!important;font-weight:700!important;border-bottom:1px solid #b6cdbb!important;padding-bottom:8mm!important;margin:0 0 10mm!important}
+ .otayori-print-body{font-family:system-ui,"Noto Sans JP",sans-serif!important;font-size:11pt!important;white-space:pre-wrap!important;line-height:1.85!important;overflow-wrap:anywhere!important}
+ .otayori-print-footer{margin:12mm 0 0!important;font-size:8pt!important;color:#647769!important;text-align:right!important}
+}

@@ -166,3 +166,18 @@ Cloudflare Pages はHTMLページへの `/guide.html` などのアクセスを�
 - `site_usage_daily` テーブルはAPI初回の成功したリクエストで自動作成。管理者が`schema.sql`をD1に適用してもよい。
 - 例：D1コンソールで `SELECT day, event, SUM(total) AS total FROM site_usage_daily GROUP BY day,event ORDER BY day DESC LIMIT 40;` で集計。第三者向けの公開ダッシュボードは設けない。
 - これらは操作回数であり、ユニークユーザー数や実利用率と同じではない。自分の試験操作や自動アクセスの影響もあるため、Google Search ConsoleとCloudflare Web Analyticsと組み合わせて判断する。
+
+## 2026-12-05: 先生向けツール・再訪・SEOコンテンツ
+- 11テーマの例文フォームに「入力中の自動プレビュー」「文章の手動保存・復元・削除」を追加。手動保存はページごとにブラウザのlocalStorage内で30日間復元可能。入力本文をサーバーへ保存・送信しない。本文を直接編集したら自動プレビューを停止し、勝手に上書きしない。
+- `export-tools.js`と`export-tools.css`で11テーマとトップページにA4印刷・PDF保存、LINE用画像（PNG）保存を追加。ブラウザの印刷画面から「PDFとして保存」を選んで利用。PNGは文章が長すぎる場合は省略・切り捨てせず案内する。外部ライブラリ・有料APIなし。
+- `monthly-examples.html`で1〜12月の月別例文・確認項目を1ページにまとめた（検索量未確認の近似ページ12本の量産を回避）。`monthly-newsletter?month=N`へのリンクでフォームに対象月を事前入力するが活動内容は創作しない。
+- `annual-schedule.html`で年間予定表をブラウザ内で作成。CSVのExcel数式注入対策とBOM、A4印刷/PDF、明示した端末保存・復元・削除を実装。`annual-schedule.js/.css`。
+- トップページの大きなインラインJSとCSSを`home-app.js`、`home-search.js`、`home.css`に分け、変更されないコードをブラウザが再利用しやすくした。HTMLサイズの縮小は表示速度の実測改善を意味しないため、公開後にPageSpeedで確認する。
+- 11テーマに「役に立った／改善してほしい」ボタンを追加。匿名集計のみを送信し、自由入力テキストは要求しない。DNT/GPC時や集計APIが使えないときは適切に案内。
+- サイトマップは16URL。既存URLは変更なし。検索流入とGoogle登録はSearch Consoleで実測確認が必要。
+
+## 運営者の匿名集計ダッシュボード（任意の追加設定）
+- Cloudflare Pagesの本番環境変数 `USAGE_ADMIN_TOKEN` に**32文字以上のランダムで推測困難な秘密値**を設定し、再デプロイしてください。秘密値をGitHubやチャットに貼り付けないこと。
+- `https://otayori-ai.pages.dev/stats`を開き、設定した秘密値を入力すると、`/api/usage-summary`から過去30日間の匿名集計のみを認証付きで取得します。秘密値はブラウザに保存されません。
+- `stats.html`は`noindex,nofollow`でサイトマップ対象外ですが、URLを知っている人は開けます。**データは秘密値で保護**され、未設定時はAPIで503を返します。
+- 既存のD1バインディング`AI_RATE_DB`を使用します。表示できるのは文面作成・コピー・PDF/画像出力・ページ評価の集計件数で、検索語/本文/氏名はありません。

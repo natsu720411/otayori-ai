@@ -16,3 +16,5 @@
 .topic-link{color:#17674d;font-weight:650;font-size:13px}
 .required{font-size:11px;color:#a63a3a}
 @media(max-width:480px){.topic-editor .topic-primary{width:100%}.topic-actions button{flex:1 1 120px}}
+
+.topic-preview-control{display:flex;gap:9px;align-items:center;font-size:13px;margin-top:12px;line-height:1.7;color:#2c674d}.topic-preview-control input{width:auto;margin:0}.topic-save-note{font-size:12px;color:#5f7664;line-height:1.6}.topic-editor .topic-secondary-actions{margin:12px 0;display:flex;gap:9px;flex-wrap:wrap}.topic-editor .topic-secondary-actions button{font-size:13px}.otayori-feedback{border:1px solid #d8e8dc;background:#f9fcf9;border-radius:14px;padding:19px;margin:32px 0}.otayori-feedback h2{font-size:20px;margin:0 0 8px}.otayori-feedback-actions{display:flex;flex-wrap:wrap;gap:9px}.otayori-feedback button{font:inherit;border-radius:9px;border:1px solid #c8ddce;background:#eaf5ed;color:#175c42;padding:11px 15px;min-height:44px;cursor:pointer}.otayori-feedback button:disabled{opacity:.55;cursor:default}.otayori-feedback-status{min-height:1.5em;color:#285c41;font-size:13px}

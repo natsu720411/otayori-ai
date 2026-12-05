@@ -5,7 +5,7 @@ const errors=[];
 const file=name=>fs.readFileSync(path.join(root,name),"utf8");
 function test(ok,label){if(!ok){errors.push(label);console.error("FAIL "+label)}else console.log("OK   "+label)}
 const sitemap=file("sitemap.xml"),urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(x=>x[1]);
-test(urls.length===14&&new Set(urls).size===14,"14 unique sitemap URLs");
+test(urls.length===16&&new Set(urls).size===16,"16 unique sitemap URLs");
 test(urls.every(x=>x.startsWith(SITE+"/")&&!x.endsWith(".html")),"clean canonical URLs in sitemap");
 test(!urls.some(x=>/\/(404|plans|share)$/.test(x)),"noindex pages excluded from sitemap");
 for(const entry of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)){
@@ -13,8 +13,8 @@ for(const entry of sitemap.matchAll(/<lastmod>([^<]+)<\/lastmod>/g)){
  test(/^\d{4}-\d{2}-\d{2}$/.test(d)&&!Number.isNaN(Date.parse(d)),"lastmod "+d);
 }
 test(file("robots.txt").includes("Sitemap: "+SITE+"/sitemap.xml"),"robots.txt sitemap reference");
-const known=new Set(),slugs=["lesson-cancellation","lesson-reschedule","tuition-increase","trial-reply","piano-recital","parent-request","year-end-closure","absence-reply","monthly-newsletter","apology-notice","english-trial"];
-const htmlFiles=["index.html","guide.html","privacy.html","plans.html","share.html","404.html",...slugs.map(x=>x+".html")];
+const known=new Set(),slugs=["lesson-cancellation","lesson-reschedule","tuition-increase","trial-reply","piano-recital","parent-request","year-end-closure","absence-reply","monthly-newsletter","apology-notice","english-trial","monthly-examples","annual-schedule"];
+const htmlFiles=["index.html","guide.html","privacy.html","plans.html","share.html","stats.html","404.html",...slugs.map(x=>x+".html")];
 for(const url of urls){
  const pathname=new URL(url).pathname,filename=pathname==="/"?"index.html":pathname.slice(1)+".html";
  if(!fs.existsSync(path.join(root,filename))){test(false,"missing sitemap file "+filename);continue}
@@ -26,7 +26,7 @@ for(const url of urls){
  test(!known.has(canonical),filename+" unique canonical");known.add(canonical);
  test(!/<meta name="robots" content="[^"]*noindex/i.test(src),filename+" indexable");
 }
-for(const p of ["404.html","plans.html","share.html"]){
+for(const p of ["404.html","plans.html","share.html","stats.html"]){
  test(/<meta name="robots" content="[^"]*noindex/i.test(file(p)),p+" noindex");
 }
 test(fs.existsSync(path.join(root,"og-card.png")),"Open Graph PNG file exists");
@@ -47,7 +47,7 @@ for(const filename of htmlFiles){
   catch(e){test(false,"bad inline script "+filename+" "+e.message)}
  }
 }
-for(const filename of ["topic-maker.js","usage-events.js"]){
+for(const filename of ["topic-maker.js","usage-events.js","export-tools.js","feedback.js","home-app.js","home-search.js","annual-schedule.js","admin-stats.js"]){
  try{new vm.Script(file(filename),{filename});test(true,filename+" parses")}
  catch(e){test(false,filename+" syntax "+e.message)}
 }

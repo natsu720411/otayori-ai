@@ -1,0 +1,11 @@
+<!doctype html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>おたよりAI・運営者用の利用状況確認</title><meta name="robots" content="noindex,nofollow">
+<style>body{font-family:system-ui,"Noto Sans JP",sans-serif;background:#f4f9f5;margin:0;color:#243f30;line-height:1.7}main{max-width:900px;background:#fff;margin:35px auto;padding:clamp(18px,4vw,35px);border:1px solid #dce9df;border-radius:15px}label{display:block;font-weight:700;margin:16px 0 7px}input{width:100%;max-width:540px;padding:12px;border:1px solid #b9d8c5;border-radius:8px}button{margin-top:12px;padding:12px 17px;background:#176947;color:#fff;border:0;border-radius:8px;font:inherit;cursor:pointer}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:11px;border-bottom:1px solid #dce8e0;font-size:13px}p{color:#54725c}.hint{background:#f3f8f4;border-radius:9px;padding:12px}a{color:#176947}</style><script src="./admin-stats.js" defer></script></head>
+<body><main><h1>おたよりAIの利用状況（運営者用）</h1>
+<p>過去30日間の匿名操作回数を確認できます。これはユニーク利用者数ではありません。検索語・本文・個人情報は表示・保存しません。</p>
+<div class="hint">Cloudflare Pagesの環境変数 <code>USAGE_ADMIN_TOKEN</code> に32文字以上のランダムな秘密値を設定してください。ここに入力した秘密値はこのページに保存されません。</div>
+<label for="admin-token">管理用の秘密値</label><input id="admin-token" type="password" autocomplete="off" spellcheck="false">
+<button id="admin-load" type="button">集計を表示</button>
+<p id="admin-status" role="status" aria-live="polite">秘密値を入力すると30日間のページ別・操作別集計を読み込みます。</p>
+<section id="admin-results" hidden><h2>人気のテーマ（操作件数）</h2><table><thead><tr><th>ページ</th><th>文章作成</th><th>コピー</th><th>印刷・画像</th><th>評価</th></tr></thead><tbody id="admin-rows"></tbody></table></section>
+<p><a href="./">おたよりAIに戻る</a></p></main></body></html>

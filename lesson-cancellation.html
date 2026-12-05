@@ -40,7 +40,7 @@ footer{text-align:center;color:#627669;font-size:13px;padding:0 16px 26px}
 .example-copy-tools span{font-size:12px;color:#476858}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"習い事教室の休講・振替連絡の例文【LINE・保護者向け】","description":"ピアノ・英会話・スポーツ教室の休講連絡の例文。急な休講、事前の休講、振替日が未定のときの書き方を紹介。LINEで送れる短文の例も掲載。","inLanguage":"ja","mainEntityOfPage":"https://otayori-ai.pages.dev/lesson-cancellation","publisher":{"@type":"Organization","name":"おたよりAI","url":"https://otayori-ai.pages.dev/"}}</script>
-<link rel="stylesheet" href="./topic-maker.css"><meta property="og:image" content="https://otayori-ai.pages.dev/og-card.png">
+<link rel="stylesheet" href="./topic-maker.css"><link rel="stylesheet" href="./export-tools.css"><meta property="og:image" content="https://otayori-ai.pages.dev/og-card.png">
 <meta property="og:image:secure_url" content="https://otayori-ai.pages.dev/og-card.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="600">
@@ -112,10 +112,12 @@ footer{text-align:center;color:#627669;font-size:13px;padding:0 16px 26px}
 <label for="topic-f3">振替・次の案内（任意）</label><input id="topic-f3" maxlength="300" placeholder="例：振替日未定。決定後に教室から連絡" autocomplete="off">
  <label for="topic-tone">文章の形式</label><select id="topic-tone"><option value="polite">保護者向け・丁寧</option><option value="line">LINE向け・短め</option></select>
  </div>
- <button type="button" class="topic-primary" id="topic-make">例文を作成</button>
+ <label class="topic-preview-control"><input id="topic-live" type="checkbox" checked>入力しながら自動プレビュー（本文を編集すると停止）</label>
+<button type="button" class="topic-primary" id="topic-make">例文を作成</button>
  <label class="topic-output-label" for="topic-output">作成結果（この欄で直接編集できます）</label><textarea id="topic-output" rows="10" maxlength="4000" placeholder="必要な情報を入力し「例文を作成」を押してください。"></textarea>
  <div class="topic-actions"><button type="button" id="topic-copy">文章をコピー</button><button type="button" id="topic-share">文章を共有</button><button type="button" id="topic-clear">入力をクリア</button></div>
- <p id="topic-status" class="topic-status" role="status" aria-live="polite">例文は下書きです。日付・料金・振替条件などを確認してからお使いください。</p>
+ <div class="topic-secondary-actions"><button type="button" id="topic-save">この端末に保存</button><button type="button" id="topic-restore">保存文を復元</button><button type="button" id="topic-delete-saved">保存を削除</button></div><p class="topic-save-note">保存するのは押したときだけです（このページ・この端末で30日間）。個人情報は保存しないでください。</p>
+<p id="topic-status" class="topic-status" role="status" aria-live="polite">例文は下書きです。日付・料金・振替条件などを確認してからお使いください。</p>
  <a class="topic-link" href="./#create">AIで文章を整えたい方はこちら（回数制限あり） →</a>
  </section>
 <h2>よくある質問</h2>
@@ -126,7 +128,7 @@ footer{text-align:center;color:#627669;font-size:13px;padding:0 16px 26px}
 <h2>関連する案内文</h2>
 <div class="linkgrid"><a href="./piano-recital">ピアノ発表会の案内文 →</a><a href="./guide">月のおたより・イベント案内 →</a></div>
 <nav aria-label="関連するお知らせ文"><h2>あわせて使える例文</h2><p>用途に合わせた文章が必要な場合は、次の例文も参考にしてください。</p><ul><li><a href="./lesson-reschedule">振替日が決まった後の連絡 →</a></li><li><a href="./absence-reply">欠席連絡への返信 →</a></li><li><a href="./apology-notice">休講案内の訂正文 →</a></li></ul></nav>
-<section aria-label="この記事を共有"><h2>この記事を先生仲間に共有</h2><p>この例文ページへのリンクを共有できます。保存した文章や入力内容は共有されません。</p><button type="button" id="shareArticle" class="cta alt">この記事のリンクを共有</button><p id="shareFeedback" role="status" aria-live="polite"></p></section></article></main><footer>© おたよりAI ・ <a href="./privacy">プライバシー</a> ・ <a href="./">文章作成へ</a></footer>
+<section aria-label="この記事を共有"><h2>この記事を先生仲間に共有</h2><p>この例文ページへのリンクを共有できます。保存した文章や入力内容は共有されません。</p><button type="button" id="shareArticle" class="cta alt">この記事のリンクを共有</button><p id="shareFeedback" role="status" aria-live="polite"></p></section><section class="otayori-feedback" data-topic="lesson-cancellation" aria-label="例文ページの評価"><h2>この例文は役に立ちましたか？</h2><p>評価とページ名だけを匿名集計します。文章や入力内容は送信しません。</p><div class="otayori-feedback-actions"><button type="button" id="feedback-yes">役に立った</button><button type="button" id="feedback-no">改善してほしい</button></div><p id="feedback-status" class="otayori-feedback-status" role="status" aria-live="polite"></p><p><a href="https://github.com/natsu720411/otayori-ai/issues/new">詳しい要望を送る（GitHubログインが必要）</a></p></section></article></main><footer>© おたよりAI ・ <a href="./privacy">プライバシー</a> ・ <a href="./">文章作成へ</a></footer>
 <script>document.getElementById('shareArticle').addEventListener('click',async()=>{const url='https://otayori-ai.pages.dev/lesson-cancellation',title=document.title,status=document.getElementById('shareFeedback');try{if(typeof navigator.share==='function'){await navigator.share({title,url});status.textContent='共有しました。'}else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);status.textContent='この記事のURLをコピーしました。'}else status.textContent='共有URL：'+url;}catch(e){if(e?.name!=='AbortError')status.textContent='共有できませんでした。URL：'+url;}});</script><script>
 document.querySelectorAll('.example').forEach((example,index)=>{
  const tools=document.createElement('div');
@@ -154,4 +156,4 @@ document.querySelectorAll('.example').forEach((example,index)=>{
  tools.append(button,msg);
  example.insertAdjacentElement('afterend',tools);
 });
-</script><script src="./usage-events.js" defer></script><script src="./topic-maker.js" defer></script></body></html>
+</script><script src="./usage-events.js" defer></script><script src="./topic-maker.js" defer></script><script src="./export-tools.js" defer></script><script src="./feedback.js" defer></script></body></html>
