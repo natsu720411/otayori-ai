@@ -159,3 +159,10 @@ Cloudflare Pages はHTMLページへの `/guide.html` などのアクセスを�
 - ホームには3つの用途別の説明文と内部リンクを追加。既存AI/Turnstile/D1 APIは変更なし。
 - レッスン日程変更ページのタイトルを校正。sitemap.xmlには実際に更新した13 URLの最終更新日だけを記載し、privacyは更新なし。
 - インデックス保証や順位アップ保証はない。Search Consoleで実データを確認する。
+
+## 操作イベントの匿名集計（2026-12-05）
+- `usage-events.js` と `functions/api/usage.js` で、成功した「文章作成」「コピー」「共有」およびサイト内検索・例文の移動を固定のイベント名とページ種類だけで集計。文章、入力内容、検索語、cookie、raw IPは送らず、DNT/GPCに対応。イベント送信に失敗しても文章作成に影響なし。
+- D1バインディング `AI_RATE_DB` と長さ24文字以上の秘密値 `AI_RATE_SALT` を既存AI回数制限と共用。IPをHMACで時間別にハッシュ化して送信を1時間30回までに制限（AI回数制限とは別のキー）。
+- `site_usage_daily` テーブルはAPI初回の成功したリクエストで自動作成。管理者が`schema.sql`をD1に適用してもよい。
+- 例：D1コンソールで `SELECT day, event, SUM(total) AS total FROM site_usage_daily GROUP BY day,event ORDER BY day DESC LIMIT 40;` で集計。第三者向けの公開ダッシュボードは設けない。
+- これらは操作回数であり、ユニークユーザー数や実利用率と同じではない。自分の試験操作や自動アクセスの影響もあるため、Google Search ConsoleとCloudflare Web Analyticsと組み合わせて判断する。

@@ -20,6 +20,24 @@ if(!fields)return;
 const value=n=>$("topic-f"+n).value.trim();
 const message=t=>$("topic-status").textContent=t;
 const optional=(label,text)=>text?label+text:"";
+function buildLineText(a,b,c){
+ const opt=(label,txt)=>txt?label+txt:"";
+ let lines=[];
+ switch(kind){
+  case "lesson-cancellation":lines=[a+"のレッスンは休講です。",opt("対象：",b),opt("振替・ご案内：",c)];break;
+  case "lesson-reschedule":lines=["レッスンの日程が変わります。","変更前："+a,"変更後："+b,opt("対象・補足：",c)];break;
+  case "tuition-increase":lines=["月謝・料金を改定します。","開始："+a,"新料金："+b,"詳細・理由："+c];break;
+  case "trial-reply":lines=["体験レッスンのお問い合わせありがとうございます。","ご希望："+a,"現在の状況："+b,opt("今後のご案内：",c)];break;
+  case "piano-recital":lines=["発表会のご案内です。","日時："+a,opt("会場・集合：",b),opt("参加費・申込・持ち物：",c)];break;
+  case "parent-request":lines=["ご協力のお願いです。",a,opt("期限・対象：",b),opt("詳細：",c)];break;
+  case "year-end-closure":lines=["年末年始のレッスンのお知らせです。","休講期間："+a,opt("再開日：",b),opt("ご連絡・振替：",c)];break;
+  case "absence-reply":lines=["欠席のご連絡ありがとうございます。","確認内容："+a,opt("ご案内：",b),opt("次回・振替：",c)];break;
+  case "monthly-newsletter":lines=[a+"のお知らせです。","今月の活動："+b,opt("お願い・予定：",c)];break;
+  case "apology-notice":lines=["ご案内に誤りがあり、申し訳ありません。","訂正内容："+a,opt("正しい情報：",b),opt("今後の対応：",c)];break;
+  case "english-trial":lines=["英会話体験レッスンのお知らせです。","日時："+a,"対象："+b,opt("会場・参加費・申込：",c)];break;
+ }
+ return lines.filter(Boolean);
+}
 function compose(){
  const a=value(1),b=value(2),c=value(3),style=$("topic-tone").value;
  const greeting=style==="line"?"いつもありがとうございます。":"保護者の皆さま\n\nいつも教室の活動にご協力いただき、ありがとうございます。";
@@ -50,6 +68,10 @@ function compose(){
    lines=["英会話体験レッスンについてご案内します。","日時："+a,"対象・条件："+b,optional("場所・参加費・申込方法：",c)];break;
  }
  lines=lines.filter(Boolean);
+ if(style==="line"){
+   const sign=$("topic-school").value.trim();
+   return "【"+fields.title+"】\n"+buildLineText(a,b,c).join("\n")+(sign?"\n"+sign:"");
+ }
  const sign=$("topic-school").value.trim();
  return "【"+fields.title+"】\n"+greeting+"\n\n"+lines.join("\n")+
    "\n\n"+end+(sign?"\n"+sign:"");
@@ -57,18 +79,19 @@ function compose(){
 $("topic-make").addEventListener("click",()=>{
  for(const n of fields.required){if(!value(n)){message("必須項目を入力してください。");$("topic-f"+n).focus();return}}
  $("topic-output").value=compose();
+ window.otayoriTrack?.("create",kind);
  message("文章を作成しました。日時・金額・実施内容などを確認してから利用してください。");
  if(window.matchMedia("(max-width:700px)").matches)$("topic-output").scrollIntoView({behavior:"smooth",block:"center"});
 });
 $("topic-copy").addEventListener("click",async()=>{
  if(!$("topic-output").value.trim()){message("文章を作成してからコピーしてください。");return}
- try{await navigator.clipboard.writeText($("topic-output").value);message("文章をコピーしました。LINEやメールに貼り付けできます。")}
+ try{await navigator.clipboard.writeText($("topic-output").value);window.otayoriTrack?.("copy",kind);message("文章をコピーしました。LINEやメールに貼り付けできます。")}
  catch{$("topic-output").focus();$("topic-output").select();message("文章を選択しました。コピー操作を行ってください。")}
 });
 $("topic-share").addEventListener("click",async()=>{
  if(!$("topic-output").value.trim()){message("文章を作成してください。");return}
  if(typeof navigator.share!=="function"){ $("topic-copy").click();return}
- try{await navigator.share({title:fields.title,text:$("topic-output").value});message("共有画面を開きました。送信前に内容をご確認ください。")}
+ try{await navigator.share({title:fields.title,text:$("topic-output").value});window.otayoriTrack?.("share",kind);message("共有画面を開きました。送信前に内容をご確認ください。")}
  catch(e){if(e?.name!=="AbortError")message("共有できませんでした。コピー機能をご利用ください。")}
 });
 $("topic-clear").addEventListener("click",()=>{

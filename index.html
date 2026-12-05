@@ -141,7 +141,18 @@ main{max-width:1160px;padding:24px 18px 70px}
 @media(max-width:900px){.directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.directory-grid{grid-template-columns:1fr}.directory-heading{display:block}.hero-rebuild{border-radius:20px}.hero-rebuild .hero-actions{flex-direction:column}.hero-rebuild .hero-cta,.hero-secondary-cta{width:100%;box-sizing:border-box}.directory-card{min-height:88px}header .toplinks{gap:13px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style><style>.search-helps{background:#fff;border:1px solid #dce9df;border-radius:20px;padding:clamp(18px,3vw,30px);margin:24px 0}.search-helps h2{font-size:clamp(21px,3vw,27px);margin:0 0 18px}.search-helps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.search-helps article{background:#f6faf7;border:1px solid #e1eae2;border-radius:12px;padding:15px}.search-helps h3{font-size:17px;line-height:1.55;margin:0}.search-helps article p{font-size:13px;line-height:1.85;color:#456551}@media(max-width:760px){.search-helps-grid{grid-template-columns:1fr}}</style></head>
+</style><style>.search-helps{background:#fff;border:1px solid #dce9df;border-radius:20px;padding:clamp(18px,3vw,30px);margin:24px 0}.search-helps h2{font-size:clamp(21px,3vw,27px);margin:0 0 18px}.search-helps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.search-helps article{background:#f6faf7;border:1px solid #e1eae2;border-radius:12px;padding:15px}.search-helps h3{font-size:17px;line-height:1.55;margin:0}.search-helps article p{font-size:13px;line-height:1.85;color:#456551}@media(max-width:760px){.search-helps-grid{grid-template-columns:1fr}}</style><meta property="og:image" content="https://otayori-ai.pages.dev/og-card.png">
+<meta property="og:image:secure_url" content="https://otayori-ai.pages.dev/og-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="315">
+<meta property="og:image:alt" content="おたよりAI｜教室のお知らせ文・連絡文の無料例文">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://otayori-ai.pages.dev/og-card.png"><style>.search-suggestions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:14px;font-size:12px;color:#597b63}.search-suggestions button{border:1px solid #cfdfd2;border-radius:999px;background:#f3faf4;color:#226347;padding:8px 12px;font-size:12px}
+.seasonal-focus{margin:20px 0;padding:clamp(19px,3vw,29px);background:#fdf7e9;border:1px solid #eadfc3;border-radius:18px;color:#4a4532}
+.seasonal-focus h2{font-size:clamp(20px,3vw,27px);margin:5px 0 10px}.seasonal-focus p{line-height:1.8;font-size:14px}.seasonal-buttons{display:flex;flex-wrap:wrap;gap:11px}
+.seasonal-buttons a{background:#fff;padding:10px 13px;border-radius:9px;border:1px solid #e6dabb;text-decoration:none;color:#68511e;font-weight:700;font-size:13px}
+</style><script src="./usage-events.js" defer></script></head>
 <body>
 <header><a class="logo" href="./" aria-label="おたよりAI ホーム">✉ おたよりAI</a><nav class="toplinks" aria-label="サイトメニュー"><a href="#topics">例文を探す</a><a href="#create">文章を作る</a><a href="./guide">例文・使い方</a><a href="./plans">料金について</a><span class="pill">無料お試し版</span></nav></header>
 <main>
@@ -157,7 +168,13 @@ main{max-width:1160px;padding:24px 18px 70px}
  </section>
  <section id="topics" class="directory-section" aria-labelledby="topicsTitle">
  <div class="directory-heading"><div><p class="directory-eyebrow">EXAMPLE LIBRARY</p><h2 id="topicsTitle">目的から例文を探す</h2><p>「何を伝えたいか」を選ぶだけ。例文を確認して、そのまま自分用に編集できます。</p></div><a href="./guide">すべての使い方 →</a></div>
- <div class="filter-chips" role="group" aria-label="例文カテゴリの絞り込み">
+ <div class="search-suggestions" aria-label="よく探される用途の例">
+<span>検索例：</span><button type="button" data-search-hint="欠席の返事">欠席の返事</button>
+<button type="button" data-search-hint="振り替え">振り替え</button>
+<button type="button" data-search-hint="値上げ">値上げ</button>
+<button type="button" data-search-hint="新年のお休み">新年のお休み</button>
+</div>
+<div class="filter-chips" role="group" aria-label="例文カテゴリの絞り込み">
  <button type="button" class="filter-chip active" data-topic-filter="all" aria-pressed="true">すべて</button>
  <button type="button" class="filter-chip" data-topic-filter="change" aria-pressed="false">休講・変更</button>
  <button type="button" class="filter-chip" data-topic-filter="money" aria-pressed="false">料金</button>
@@ -191,6 +208,11 @@ main{max-width:1160px;padding:24px 18px 70px}
   <span class="tile-symbol" aria-hidden="true">🔤</span><span class="tile-copy"><strong>英会話の体験レッスン案内</strong><small>対象・日時・申込方法を分かりやすく</small></span><span class="tile-arrow" aria-hidden="true">→</span></a></div>
  <p id="topicNotFound" class="not-found" hidden>該当する例文がありません。キーワードを短くして検索するか、下の文章作成ツールをお試しください。</p>
  </section>
+<section class="seasonal-focus" aria-labelledby="seasonalTitle">
+<div><p class="directory-eyebrow">季節の連絡文</p><h2 id="seasonalTitle">冬休み・年末年始の連絡を準備する</h2>
+<p>休講期間と再開日を分けて案内し、12月のおたよりには年内の確定した予定だけを載せましょう。年をまたぐ場合は年も明記すると分かりやすくなります。</p>
+<div class="seasonal-buttons"><a href="./year-end-closure">年末年始の休講例文を見る →</a><a href="./monthly-newsletter">12月・1月のおたより例文 →</a></div></div>
+</section>
 <section class="search-helps" aria-labelledby="searchHelpsTitle">
 <h2 id="searchHelpsTitle">教室の連絡文を探すなら、用途から選べます</h2>
 <div class="search-helps-grid">
@@ -391,7 +413,7 @@ function scrollToResult(){if(window.matchMedia('(max-width:720px)').matches)$('o
 function generate(){
  const v=formValues();
  if(!v.info){$('info').focus();$('status').textContent='伝えたい内容を入力してください。';return}
- show(buildTemplate(v));scrollToResult();
+ show(buildTemplate(v));window.otayoriTrack?.("create","home");scrollToResult();
  $('status').textContent='下書きができました。日時や費用を確認してご利用ください。';
 }
 
@@ -430,6 +452,7 @@ async function invokeAI(payload,kind){
     if(!response.ok)throw Error(result?.error||('サーバーエラー：'+response.status));
     if(typeof result?.text!=='string'||!result.text.trim())throw Error('生成した文章を取得できませんでした。');
     show(result.text.trim());
+    window.otayoriTrack?.("create","home");
     scrollToResult();
     const message=kind==='revise'?'AIで文章を書き直しました。内容が変わっていないか確認してください。':'AIで下書きを作成しました。日時などを確認してください。';
     if(kind==='revise')$('reviewStatus').textContent=message;
@@ -621,6 +644,7 @@ async function copyGeneratedText(){
  try{
   if(!navigator.clipboard?.writeText)throw Error('no clipboard');
   await navigator.clipboard.writeText(value);
+  window.otayoriTrack?.('copy','home');
   $('status').textContent='文章をコピーしました。LINEなどに貼り付けできます。';
  }catch{
   const range=document.createRange();range.selectNodeContents($('output'));
@@ -634,7 +658,7 @@ $('shareResult').addEventListener('click',async()=>{
  const text=currentText();
  if(!text){$('status').textContent='先に文章を作成してください。';return}
  if(typeof navigator.share!=='function'){await copyGeneratedText();return}
- try{await navigator.share({title:'教室のお知らせ文',text});$('status').textContent='共有先を選択しました。送信前に内容を確認してください。';}
+ try{await navigator.share({title:'教室のお知らせ文',text});window.otayoriTrack?.('share','home');$('status').textContent='共有先を選択しました。送信前に内容を確認してください。';}
  catch(e){if(e?.name!=='AbortError')$('status').textContent='共有できませんでした。コピー機能をご利用ください。';}
 });
 $('save').addEventListener('click',()=>{
@@ -807,7 +831,23 @@ initializeVerification();
   cards.forEach(card=>{
    const matchingGroup=current==="all"||card.dataset.group===current;
    const words=term.split(/\s+/).filter(Boolean);
-   const matchingText=words.every(word=>normalize(card.dataset.keywords||"").includes(word));
+   const synonyms={
+ "振り替え":["振替"],"ふりかえ":["振替"],"振替":["振替","振り替え"],
+ "返事":["返信"],"お返事":["返信"],"返答":["返信"],"お礼":["返信"],
+ "値上げ":["値上げ","料金改定","月謝"],"値上":["値上げ","改定"],"お金":["月謝","料金"],
+ "料金変更":["月謝","料金改定"],"月謝変更":["月謝","改定"],
+ "キャンセル":["休講","欠席"],"おやすみ":["休講","休み"],"お休み":["休講","休み"],
+ "冬休み":["年末年始","休み"],"新年":["年末年始"],"休業":["休講","休み"],
+ "生徒募集":["体験","募集"],"入会":["体験","募集"],"お知らせ":["連絡","案内","お知らせ"],
+ "欠席の返事":["欠席","返信"],"欠席":["欠席","休み"],
+ "訂正":["訂正","お詫び"],"間違い":["訂正","お詫び"],
+ "楽譜":["ピアノ","持ち物"]
+};
+function variants(word){
+ const all=[word,...(synonyms[word]||[])];
+ return [...new Set(all.map(normalize))];
+}
+const matchingText=words.every(word=>variants(word).some(v=>normalize(card.dataset.keywords||"").includes(v)));
    card.hidden=!(matchingGroup&&matchingText);
    if(!card.hidden)visible++;
   });
@@ -815,7 +855,16 @@ initializeVerification();
   notFound.hidden=visible!==0;
  }
  input.addEventListener("input",filter);
- input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"})}});
+ input.addEventListener("keydown",event=>{if(event.key==="Enter"){event.preventDefault();if(input.value.trim())window.otayoriTrack?.("search","home");document.getElementById("topics").scrollIntoView({behavior:"smooth",block:"start"})}});
+ document.querySelectorAll("[data-search-hint]").forEach(button=>button.addEventListener("click",()=>{
+  input.value=button.dataset.searchHint||"";current="all";
+  chips.forEach(x=>{const active=x.dataset.topicFilter==="all";x.classList.toggle("active",active);x.setAttribute("aria-pressed",String(active))});
+  filter();window.otayoriTrack?.("search","home");input.focus();
+ }));
+ cards.forEach(card=>card.addEventListener("click",()=>{
+   const slug=card.getAttribute("href")?.slice(2);
+   if(slug)window.otayoriTrack?.("open",slug);
+ }));
  clear.addEventListener("click",()=>{input.value="";filter();input.focus()});
  chips.forEach(chip=>chip.addEventListener("click",()=>{
   current=chip.dataset.topicFilter||"all";

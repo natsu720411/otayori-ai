@@ -1,0 +1,25 @@
+name: おたよりAI SEO無料監査
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 1 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  seo-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 静的SEO・内部リンク・構文を監査
+        run: node scripts/seo-audit.cjs
+      - name: 公開サイトのHTTPテスト（定期・手動実行）
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: node scripts/seo-audit.cjs --live
