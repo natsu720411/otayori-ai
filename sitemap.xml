@@ -1,19 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-<url><loc>https://otayori-ai.pages.dev/</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/guide</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/privacy</loc></url>
-<url><loc>https://otayori-ai.pages.dev/piano-recital</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/lesson-cancellation</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/english-trial</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/monthly-newsletter</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/lesson-reschedule</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/tuition-increase</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/trial-reply</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/parent-request</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/year-end-closure</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/absence-reply</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/apology-notice</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/monthly-examples</loc><lastmod>2026-12-05</lastmod></url>
-<url><loc>https://otayori-ai.pages.dev/annual-schedule</loc><lastmod>2026-12-05</lastmod></url>
+<url><loc>https://mainichi-sheet-jp.vercel.app/</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://mainichi-sheet-jp.vercel.app/toban.html</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://mainichi-sheet-jp.vercel.app/packing.html</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://mainichi-sheet-jp.vercel.app/attendance.html</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://mainichi-sheet-jp.vercel.app/calendar.html</loc><lastmod>2026-12-15</lastmod></url>
+<url><loc>https://mainichi-sheet-jp.vercel.app/submission.html</loc><lastmod>2026-12-15</lastmod></url>
 </urlset>
