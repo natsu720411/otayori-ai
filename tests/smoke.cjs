@@ -1,0 +1,31 @@
+const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path"),assert=require("node:assert/strict");
+const root=path.resolve(__dirname,".."),domain="https://mainichi-sheet-jp.vercel.app",slugs=["toban","packing","attendance","calendar","submission"];
+const read=p=>fs.readFileSync(path.join(root,p),"utf8");
+const urls=[...read("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert.equal(urls.length,6);assert.equal(new Set(urls).size,6);
+assert(urls.includes(domain+"/"));
+assert(read("robots.txt").includes(domain+"/sitemap.xml"));
+for(const slug of slugs){
+ const p=slug+".html",s=read(p);
+ assert(s.includes('href="'+domain+'/'+p+'"'),p+" canonical");
+ assert(s.includes('data-tool="'+slug+'"'),p+" tool id");
+ assert(s.includes('name="description"'),p+" description");
+ assert(urls.includes(domain+"/"+p),p+" sitemap");
+ assert(s.includes('id="make"')&&s.includes('id="csv"')&&s.includes('id="print"'),p+" buttons");
+ const ids=[...s.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+ assert.equal(ids.length,new Set(ids).size,p+" IDs");
+}
+for(const p of ["app.js"])new vm.Script(read(p));
+const eventHandlers={};
+const button={addEventListener(name,fn){eventHandlers[name]=fn}};
+const doc={body:{dataset:{tool:"toban"}},getElementById:id=>id==="make"?button:{value:"",addEventListener(){}},createElement(tag){return {tagName:tag.toUpperCase(),append(){},setAttribute(){},children:[],textContent:""} }};
+const context={document:doc,window:{},confirm:()=>true,Date,Set};
+vm.runInNewContext(read("app.js"),context);
+const lib=context.window.MainichiSheet;
+assert(lib,"pure helpers exposed");
+const names=["A","B","C"];
+const assignments=Array.from(lib.roster(names,11),r=>r[1]);
+assert.deepEqual(assignments,["A","B","C","A","B","C","A","B","C","A","B"]);
+assert.equal(lib.dates(2027,2).flat().filter(Boolean).length,28);
+assert(lib.csv("=HYPERLINK(\"x\")").startsWith('"\'='),"CSV injection escaped");
+console.log("mainichi-sheet: static SEO, 5 tools and pure-function tests passed.");

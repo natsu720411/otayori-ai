@@ -1,0 +1,19 @@
+name: Mainichi Sheet 無料スモークテスト
+on:
+  push:
+    branches: [mainichi-sheet-site]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node tests/smoke.cjs
